@@ -38,7 +38,9 @@ h1 [lang=en]{display:block;font-size:.74em;font-weight:400}
 .facts svg{display:block;margin:0 auto 3px;width:19px;height:19px;stroke:var(--pale);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .facts b{display:block;font-size:14px;font-weight:600;line-height:1.45}
 .facts span{display:block;color:var(--soft);font-size:12px;line-height:1.4}
-.facts a{color:inherit;display:block;text-decoration:none;border-radius:8px}
+.facts .tap{position:absolute;top:0;inset-inline-start:calc(50% + 15px);width:13px;height:13px;margin:0;opacity:.9}
+.facts a:hover .tap{opacity:1;stroke:#fff}
+.facts a{position:relative;color:inherit;display:block;text-decoration:none;border-radius:8px}
 .facts a b{text-decoration:underline;text-decoration-color:var(--turq);text-underline-offset:4px}
 
 .card{padding:18px 20px 20px}
@@ -128,10 +130,10 @@ footer{padding-bottom:24px}
 
 <div class="panel">
 <ul class="facts glass">
- <li><a id="cal2" href="event.ics" title="إضافة الموعد للتقويم"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 3v6M22 3v6M12 20l3 3 6-6"/></svg><b>30 ديسمبر</b><span lang="en">Wednesday</span></a></li>
+ <li><a id="cal2" href="event.ics" title="إضافة الموعد للتقويم"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 3v6M22 3v6M12 20l3 3 6-6"/></svg><svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v-1a2 2 0 00-4 0M14 10V9a2 2 0 00-4 0v1M10 9.500V4a2 2 0 00-4 0v10M18 11a2 2 0 114 0v3a8 8 0 01-8 8h-2c-2.800 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 012.830-2.820L7 15"/></svg><b>30 ديسمبر</b><span lang="en">Wednesday</span></a></li>
  <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M16 9v7l5 3"/></svg><b lang="en">2:00 PM</b><span>ظهرًا</span></li>
- <li><a href="https://goo.gl/maps/LBLpqafYEnGLhPBx9" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C10 22 6 17 6 12.500a10 10 0 0120 0C26 17 22 22 16 29z"/><circle cx="16" cy="12.500" r="3.800"/></svg><b>مزرعة نبراس</b><span lang="en">Nibras Farms</span></a></li>
- <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.500 5L3 9.500l3 6.500 3.500-1.500V27h13V14.500L26 16l3-6.500L20.500 5a4.500 4.500 0 01-9 0z"/></svg><b>زي رسمي</b><span lang="en">Formal</span></li>
+ <li><a href="https://goo.gl/maps/LBLpqafYEnGLhPBx9" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C10 22 6 17 6 12.500a10 10 0 0120 0C26 17 22 22 16 29z"/><circle cx="16" cy="12.500" r="3.800"/></svg><svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v-1a2 2 0 00-4 0M14 10V9a2 2 0 00-4 0v1M10 9.500V4a2 2 0 00-4 0v10M18 11a2 2 0 114 0v3a8 8 0 01-8 8h-2c-2.800 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 012.830-2.820L7 15"/></svg><b>مزرعة نبراس</b><span lang="en">Nibras Farms</span></a></li>
+ <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.500l3.860 7.820 8.640 1.260-6.250 6.090 1.480 8.600L16 23.210l-7.730 4.060 1.480-8.600-6.250-6.090 8.640-1.260z"/></svg><b>زي رسمي</b><span lang="en">Formal</span></li>
 </ul>
 <section class="card glass">
  <form id="rsvp" novalidate>
