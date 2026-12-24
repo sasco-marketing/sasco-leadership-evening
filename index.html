@@ -128,10 +128,10 @@ footer{padding-bottom:24px}
 
 <div class="panel">
 <ul class="facts glass">
- <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 3v6M22 3v6M12 20l3 3 6-6"/></svg><b>30 ديسمبر</b><span lang="en">Wednesday</span></li>
+ <li><a id="cal2" href="event.ics" title="إضافة الموعد للتقويم"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 3v6M22 3v6M12 20l3 3 6-6"/></svg><b>30 ديسمبر</b><span lang="en">Wednesday</span></a></li>
  <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M16 9v7l5 3"/></svg><b lang="en">2:00 PM</b><span>ظهرًا</span></li>
  <li><a href="https://goo.gl/maps/LBLpqafYEnGLhPBx9" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C10 22 6 17 6 12.500a10 10 0 0120 0C26 17 22 22 16 29z"/><circle cx="16" cy="12.500" r="3.800"/></svg><b>مزرعة نبراس</b><span lang="en">Nibras Farms</span></a></li>
- <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8l2 4.500-3.500 3.500h-5L10 7.500zM13.500 11L10 24l6 5.500 6-5.500-3.500-13M12 17l7-3M11 21.500l9.500-4"/></svg><b>زي رسمي</b><span lang="en">Formal</span></li>
+ <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.500 5L3 9.500l3 6.500 3.500-1.500V27h13V14.500L26 16l3-6.500L20.500 5a4.500 4.500 0 01-9 0z"/></svg><b>زي رسمي</b><span lang="en">Formal</span></li>
 </ul>
 <section class="card glass">
  <form id="rsvp" novalidate>
@@ -140,7 +140,7 @@ footer{padding-bottom:24px}
    <label class="opt"><input type="radio" name="going" id="going-yes" value="yes" checked><span>سأحضر<small lang="en">Attending</small></span></label>
    <label class="opt"><input type="radio" name="going" id="going-no" value="no"><span>أعتذر عن الحضور<small lang="en">Unable to attend</small></span></label>
   </fieldset>
-  <div class="field"><label for="name">الاسم الكامل <span lang="en">Full name</span></label><input id="name" autocomplete="name" maxlength="80" dir="auto" aria-describedby="name-err"><p class="err" id="name-err" hidden>اكتب اسمك الكامل</p></div>
+  <div class="field"><label for="name">الاسم الكامل <span lang="en">Full name</span></label><input id="name" autocomplete="name" maxlength="80" dir="auto" aria-describedby="name-err"><p class="err" id="name-err" hidden>اكتب اسمك الكامل</p><p class="err" id="more" role="alert" hidden>لم نتعرف على الاسم بدقة. اكتب اسمك الثلاثي أو الرباعي كما هو في سجلات الشركة.</p></div>
   <button class="btn main" id="send">تأكيد الحضور</button>
   <p class="err" id="send-err" role="alert" hidden>تعذّر إرسال الرد. تحقق من الاتصال ثم حاول مرة أخرى.</p>
  </form>
@@ -179,13 +179,13 @@ footer{padding-bottom:24px}
 
 <script>
 {
-// رابط استقبال الردود. يُرسل إليه كل رد بصيغة JSON: id, name, going, at
+// رابط استقبال الردود. يُرسل إليه كل رد بصيغة JSON: id, name, going, retry
 // ما دام فارغًا تعمل الصفحة كنسخة معاينة ولا ترسل شيئًا.
 const ENDPOINT = '';
 
 const $ = i => document.getElementById(i), KEY = 'sasco-evening-rsvp';
 const form = $('rsvp'), going = () => form.elements.going.value;
-let saved = null;
+let saved = null, asked = false;
 try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
 const id = saved?.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
@@ -205,6 +205,7 @@ function show(r, focus) {
   $('done-h').textContent = yes ? 'تم تأكيد حضورك' : 'وصلنا اعتذارك';
   $('done-p').textContent = yes ? `أهلًا ${r.name}، نلتقي الأربعاء 30 ديسمبر الساعة 2:00 ظهرًا.` : `شكرًا ${r.name}، نتطلع إلى لقائك في مناسبة قادمة.`;
   if (!ENDPOINT) $('done-h').textContent = yes ? 'تأكيد الحضور' : 'الاعتذار عن الحضور';
+  else if (r.review) { $('done-h').textContent = 'تم استلام ردك'; $('done-p').textContent = 'شكرًا ' + r.name + '، سيراجع فريق التنظيم الاسم ويعتمد ردك.'; }
   $('tick').style.display = yes ? '' : 'none';
   document.querySelector('.tick').style.display = yes ? '' : 'none';
   $('cal').hidden = $('map').hidden = !yes;
@@ -217,13 +218,20 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   const bad = ['name'].filter(i => !check(i));
   if (bad.length) return $(bad[0]).focus();
-  const r = { id, name: $('name').value.trim(), going: going(), at: new Date().toISOString() };
+  const r = { id, name: $('name').value.trim(), going: going(), retry: asked };
   $('send-err').hidden = true;
   $('send').disabled = true; $('send').textContent = 'جارٍ الإرسال…';
   try {
     if (ENDPOINT) {
       const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(r) });
-      if (!res.ok) throw new Error(res.status);
+      const a = await res.json();
+      if (!a.ok) throw new Error('rejected');
+      if ((a.status === 'more' || a.status === 'none') && !asked) {
+        asked = true;
+        $('more').hidden = false; $('send').disabled = false; label(); $('name').focus();
+        return;
+      }
+      r.review = a.status !== 'matched'; asked = false; $('more').hidden = true;
       try { localStorage.setItem(KEY, JSON.stringify(r)); } catch {}
     }
     show(r, true);
@@ -235,7 +243,7 @@ $('edit').addEventListener('click', () => { $('done').hidden = true; form.hidden
 
 // أندرويد: يفتح تقويم Google مباشرة. البقية: ملف event.ics
 if (/android/i.test(navigator.userAgent)) {
-  $('cal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'أمسية قيادات مجموعة ساسكو',
+  $('cal').href = $('cal2').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'أمسية قيادات مجموعة ساسكو',
     dates: '20261230T110000Z/20261230T180000Z', location: 'مزرعة نبراس', details: 'الحضور بالزي الرسمي\nالموقع: https://goo.gl/maps/LBLpqafYEnGLhPBx9' });
 }
 
