@@ -187,7 +187,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxq9GaJ-mAfUyvq-6cfxSG
 
 const $ = i => document.getElementById(i), KEY = 'sasco-evening-rsvp';
 const form = $('rsvp'), going = () => form.elements.going.value;
-let saved = null, asked = false, open = false; // open: رد سابق لم يُطابق بعد، فيحل التعديل محله
+let saved = null, asked = '', open = false; // open: رد سابق لم يُطابق بعد، فيحل التعديل محله
 try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
 open = !!saved?.open;
 const id = saved?.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -221,7 +221,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   const bad = ['name'].filter(i => !check(i));
   if (bad.length) return $(bad[0]).focus();
-  const r = { id, name: $('name').value.trim(), going: going(), retry: asked || open };
+  const r = { id, name: $('name').value.trim(), going: going(), retry: !!asked || open };
   $('send-err').hidden = true;
   $('send').disabled = true; $('send').textContent = 'جارٍ الإرسال…';
   try {
@@ -229,12 +229,13 @@ form.addEventListener('submit', async e => {
       const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(r) });
       const a = await res.json();
       if (!a.ok) throw new Error('rejected');
-      if ((a.status === 'more' || (a.status === 'none' && !/\s/.test(r.name))) && !asked) {
-        asked = true;
+      const ask = a.status === 'shared' ? 'أدخل الاسم الثلاثي' : a.status === 'more' || (a.status === 'none' && !/\s/.test(r.name)) ? 'أدخل الاسم الثنائي' : '';
+      if (ask && ask !== asked) {
+        $('more').textContent = asked = ask;
         $('more').hidden = false; $('send').disabled = false; label(); $('name').focus();
         return;
       }
-      r.review = a.status !== 'matched' && a.status !== 'shared'; r.open = open = a.status !== 'matched'; asked = false; $('more').hidden = true;
+      r.review = r.open = open = a.status !== 'matched'; asked = ''; $('more').hidden = true;
       try { localStorage.setItem(KEY, JSON.stringify(r)); } catch {}
     }
     show(r, true);
