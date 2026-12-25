@@ -8,13 +8,13 @@ UID:leadership-evening-20261230@sasco
 DTSTAMP:20261224T000000Z
 DTSTART:20261230T110000Z
 DTEND:20261230T180000Z
-SUMMARY:أمسية قيادات مجموعة ساسكو
+SUMMARY:أمسية قيادات شركة ساسكو
 LOCATION:مزرعة نبراس
 URL:https://goo.gl/maps/LBLpqafYEnGLhPBx9
 DESCRIPTION:الحضور بالزي الرسمي
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:أمسية قيادات مجموعة ساسكو
+DESCRIPTION:أمسية قيادات شركة ساسكو
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
