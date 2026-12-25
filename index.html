@@ -32,14 +32,12 @@ h1 [lang=en]{display:block;font-size:.74em;font-weight:400}
 .glass{position:relative;border:1px solid var(--edge);border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08)),rgba(4,46,50,.42);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 22px rgba(255,255,255,.05),0 14px 36px rgba(0,20,22,.32)}
 .panel{display:grid;gap:12px}
 
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:12px 4px 10px;list-style:none;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:12px 4px;list-style:none;text-align:center}
 .facts li{padding-inline:4px}
 .facts li+li{border-inline-start:1px solid var(--hair)}
 .facts svg{display:block;margin:0 auto 3px;width:19px;height:19px;stroke:var(--pale);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .facts b{display:block;font-size:14px;font-weight:600;line-height:1.45}
 .facts span{display:block;color:var(--soft);font-size:12px;line-height:1.4}
-.facts .dress{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 9px;margin:10px 14px 0;padding-top:9px;border:0;border-top:1px solid var(--hair)}
-.facts .dress svg{margin:0}
 .facts .tap{width:18px;height:18px;margin:3px auto 0;stroke-width:1.9}
 .facts a:hover .tap{opacity:1;stroke:#fff}
 .facts a{position:relative;color:inherit;display:block;text-decoration:none;border-radius:8px}
@@ -133,7 +131,7 @@ footer{padding-bottom:24px}
  <li><a id="cal2" href="event.ics" title="إضافة الموعد للتقويم"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M10 3v6M22 3v6M12 20l3 3 6-6"/></svg><b>30 ديسمبر</b><span>الأربعاء</span><span lang="en">Wednesday</span><svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.100L12 6M5.100 8l-2.900-.8M6 12l-1.900 2M7.200 2.200L8 5.100M9.040 9.690a.5.5 0 01.650-.650l11 4.500a.5.5 0 01-.070.950l-4.350 1.040a1 1 0 00-.740.740l-1.040 4.350a.5.5 0 01-.950.070z"/></svg></a></li>
  <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M16 9v7l5 3"/></svg><b lang="en">2:00 PM</b><span>الساعة الثانية ظهرًا</span></li>
  <li><a href="https://goo.gl/maps/LBLpqafYEnGLhPBx9" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C10 22 6 17 6 12.500a10 10 0 0120 0C26 17 22 22 16 29z"/><circle cx="16" cy="12.500" r="3.800"/></svg><b>مزرعة نبراس</b><span lang="en">Nibras Farms</span><svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.100L12 6M5.100 8l-2.900-.8M6 12l-1.900 2M7.200 2.200L8 5.100M9.040 9.690a.5.5 0 01.650-.650l11 4.500a.5.5 0 01-.070.950l-4.350 1.040a1 1 0 00-.740.740l-1.040 4.350a.5.5 0 01-.950.070z"/></svg></a></li>
- <li class="dress"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.500l3.860 7.820 8.640 1.260-6.250 6.090 1.480 8.600L16 23.210l-7.730 4.060 1.480-8.600-6.250-6.090 8.640-1.260z"/></svg><b>الحضور بالزي الرسمي</b><span lang="en">Dress Code: Formal</span></li>
+ <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.500l3.860 7.820 8.640 1.260-6.250 6.090 1.480 8.600L16 23.210l-7.730 4.060 1.480-8.600-6.250-6.090 8.640-1.260z"/></svg><b>زي رسمي</b><span lang="en">Formal Attire</span></li>
 </ul>
 <section class="card glass">
  <form id="rsvp" novalidate>
