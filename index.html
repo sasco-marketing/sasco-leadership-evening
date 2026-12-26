@@ -23,9 +23,9 @@ header{padding-top:24px}
 .logo{display:block;width:96px;height:auto}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(28px,6vw,90px);align-items:center;padding-block:16px}
 .invite{text-align:center;text-shadow:0 1px 14px rgba(0,22,24,.75)}
-h1{margin:0;font-size:clamp(21px,2.5vw,32px);line-height:1.3;font-weight:700}
+h1{display:grid;justify-items:center;gap:2px;white-space:nowrap;margin:0;font-size:clamp(20px,2.1vw,28px);line-height:1.3;font-weight:700}
 [lang=en]{direction:ltr;unicode-bidi:isolate}
-h1 [lang=en]{display:block;font-size:.74em;font-weight:400}
+h1 [lang=en]{font-size:1.05em;font-weight:600;line-height:1.25}
 .help [lang=en]{display:block}
 
 .glass{position:relative;border:1px solid var(--edge);border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08)),rgba(4,46,50,.42);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 22px rgba(255,255,255,.05),0 14px 36px rgba(0,20,22,.32)}
@@ -107,7 +107,7 @@ footer{padding-bottom:24px}
  header{padding-top:18px}
  .logo{width:80px}
  main{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;padding-block:0 12px}
- h1{margin:26px 0 16px;font-size:clamp(21px,6.7vw,28px)}
+ h1{margin:26px 0 16px;font-size:clamp(18px,5.6vw,24px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.glass{background:#07383c;-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -120,7 +120,7 @@ footer{padding-bottom:24px}
 
 <main>
 <section class="invite">
- <h1>أمسية قيادات شركة ساسكو <span lang="en">SASCO Leadership Evening</span></h1>
+ <h1><span id="t-ar">أمسية قيادات شركة ساسكو</span> <span id="t-en" lang="en">SASCO Leadership Evening</span></h1>
 </section>
 
 <div class="panel">
@@ -245,6 +245,14 @@ if (/android/i.test(navigator.userAgent)) {
   $('cal').href = $('cal2').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'أمسية قيادات شركة ساسكو',
     dates: '20261230T110000Z/20261230T180000Z', location: 'مزرعة نبراس', details: 'الحضور بالزي الرسمي\nالموقع: https://goo.gl/maps/LBLpqafYEnGLhPBx9' });
 }
+
+// السطر الإنجليزي بنفس عرض العربي مهما كان الخط
+const fit = () => {
+  const en = $('t-en'), w = e => e.getBoundingClientRect().width;
+  en.style.fontSize = '';
+  en.style.fontSize = parseFloat(getComputedStyle(en).fontSize) * w($('t-ar')) / w(en) + 'px';
+};
+fit(); document.fonts?.ready.then(fit); document.fonts?.addEventListener?.('loadingdone', fit); addEventListener('resize', fit);
 
 $('agenda').addEventListener('toggle', e => {
   if (e.target.open) e.target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
